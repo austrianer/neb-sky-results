@@ -1,0 +1,25 @@
+rule,rule_de,rule_type,real_survivors,control_survivors,real_over_control
+baseline (hunt.py: PASS + score>=4),Ausgangsbasis: hunt.py PASS + Modell-Score >= 4,baseline,29,32,0.91
+drop phase-aligned shared period,phasengleiche gemeinsame Periode entfernen,single,26,32,0.81
+drop any shared period (N>=1),jede gemeinsame Periode entfernen (N >= 1),single,5,3,1.67
+drop shared period N>=2,gemeinsame Periode N >= 2 entfernen,single,10,7,1.43
+drop shared period N>=3,gemeinsame Periode N >= 3 entfernen,single,19,14,1.36
+depth <= 30000 ppm,Tiefe <= 30000 ppm,single,28,31,0.9
+depth <= 10000 ppm,Tiefe <= 10000 ppm,single,23,20,1.15
+MES >= 7.5,MES >= 7.5,single,13,22,0.59
+MES >= 8,MES >= 8,single,5,9,0.56
+MES >= 9,MES >= 9,single,2,3,0.67
+odd/even < 1.5 sigma,Ungerade/gerade-Unterschied < 1.5 sigma,single,24,24,1.0
+|secondary| < 2 sigma,|Sekundärsignal| < 2 sigma,single,21,28,0.75
+season ratio < 3 (or n/a),Saisonverhältnis < 3 (oder n/a),single,18,18,1.0
+score >= 8,Modell-Score >= 8,single,16,19,0.84
+score >= 10,Modell-Score >= 10,single,9,10,0.9
+n transits >= 20,Anzahl Transits >= 20,single,26,23,1.13
+combo A: no aligned pile + depth<=30000 + |sec|<2 + odd/even<1.5,Kombination A: keine phasengleiche Häufung + Tiefe <= 30000 + |Sekundär| < 2 + ungerade/gerade < 1.5,combo,15,20,0.75
+combo B: A + MES>=8,Kombination B: A + MES >= 8,combo,3,5,0.6
+combo C: A + season ratio<3 + score>=8,Kombination C: A + Saisonverhältnis < 3 + Score >= 8,combo,7,7,1.0
+combo D: MES>=9 + depth<=30000,Kombination D: MES >= 9 + Tiefe <= 30000,combo,1,3,0.33
+combo E: MES>=7.5 + |sec|<2,Kombination E: MES >= 7.5 + |Sekundär| < 2,combo,9,18,0.5
+combo F: E + no aligned pile + depth<=30000,Kombination F: E + keine phasengleiche Häufung + Tiefe <= 30000,combo,6,17,0.35
+combo G: F + season ratio<3,Kombination G: F + Saisonverhältnis < 3,combo,4,10,0.4
+filter v2 applied (depth<=30000 + |secondary|<2 + no phase-aligned shared period + no known KOI/TCE/EB nearby) -> re-run on the same range,Filter v2 angewendet (Tiefe <= 30000 + |Sekundär| < 2 + keine phasengleiche gemeinsame Periode + kein bekanntes KOI/TCE/EB-Signal in der Nähe) -> auf demselben Bereich erneut angewandt,applied,16,26,0.62

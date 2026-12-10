@@ -1,0 +1,14 @@
+Licensing of this repository
+============================
+
+Data (data/*.csv) and plots (plots/*.png):
+  Creative Commons Attribution 4.0 International (CC BY 4.0)
+  Full text: LICENSE-CC-BY-4.0.txt  |  https://creativecommons.org/licenses/by/4.0/
+
+Code (methodology/*.py):
+  MIT License
+  Full text: LICENSE-MIT.txt  |  https://opensource.org/license/mit
+
+The underlying Kepler Bonus (KBONUS-BKG) light curves and the catalog data
+(NASA Exoplanet Archive, Kepler Eclipsing Binary Catalog, Gaia DR3) are not
+redistributed here and remain subject to the terms of their providers.
